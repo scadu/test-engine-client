@@ -1,0 +1,9 @@
+[tool.pytest.ini_options]
+minversion = "6.0"
+addopts = "--ignore=third_party --ignore=tokens --ignore=kites/on_policy/verifiers/lean_verifier -m 'not import_time_test'"
+testpaths = ["tests"]
+markers = [
+  "slow: marks tests as slow",
+  "import_time_test: marks tests that measure import time",
+]
+

@@ -132,9 +132,16 @@ func (p Pytest) commandNameAndArgs(cmd string, testCases []string) (string, []st
 	cmd = strings.Replace(cmd, "{{resultPath}}", p.ResultPath, 1)
 
 	args, err := shellquote.Split(cmd)
-
 	if err != nil {
 		return "", []string{}, err
+	}
+
+	addoptsFromToml := pytestConfigFromToml()
+	if len(addoptsFromToml) > 0 && len(args) > 0 {
+		result := []string{args[0]}
+		result = append(result, addoptsFromToml...)
+		result = append(result, args[1:]...)
+		return result[0], result[1:], nil
 	}
 
 	return args[0], args[1:], nil
